@@ -2,26 +2,26 @@
 
 **Author:** Saiteja
 **Project Type:** Academic Assignment
-**Technology:** Spring Boot, Java, MongoDB
+**Technology Stack:** Java, Spring Boot, MySQL
 
 ---
 
 ## 📌 Project Overview
 
 This project is a **minimal E-Commerce Backend API** developed as part of an in-class academic assignment.
-The application simulates a real-world online shopping workflow where users can browse products, add items to a cart, place orders, and complete payments.
+The application simulates a real-world online shopping system where users can browse products, add items to a cart, place orders, and complete payments.
 
-The system also demonstrates **asynchronous payment handling** using webhooks, similar to production-grade payment systems.
+The system also demonstrates **asynchronous payment handling** using webhooks, similar to real production systems.
 
 ---
 
 ## 🎯 Objectives Achieved
 
-* Product listing and management
+* Product creation and listing
 * Cart management (add, view, clear items)
 * Order creation from cart
 * Payment initiation using Razorpay
-* Webhook-based payment confirmation  
+* Webhook-based payment confirmation
 * Automatic order status updates after payment
 * End-to-end API testing using Postman
 
@@ -31,11 +31,12 @@ The system also demonstrates **asynchronous payment handling** using webhooks, s
 
 * **Client:** Postman
 * **Backend:** Spring Boot REST API (Port 8080)
-* **Database:** MongoDB
+* **Database:** MySQL
+* **ORM:** Spring Data JPA / Hibernate
 * **Payment Gateway:** Razorpay
 * **Webhook Endpoint:** `/api/webhooks/payment`
 
-The backend communicates with the payment gateway to initiate payments and receives asynchronous callbacks via webhooks to update order and payment status.
+The backend interacts with Razorpay to initiate payments and receives asynchronous webhook callbacks to update payment and order status.
 
 ---
 
@@ -45,25 +46,30 @@ The backend communicates with the payment gateway to initiate payments and recei
 
 * Create new products
 * Retrieve all available products
-* Manage product stock and pricing
+* Manage pricing and stock
 
 ### 2. Cart Functionality
 
-* Add products to user cart
-* View cart items
-* Clear cart after order placement
+* Add products to cart
+* View cart items for a user
+* Clear cart after order creation
 
 ### 3. Order Management
 
 * Create orders from cart items
 * Calculate total order amount
-* Maintain order lifecycle (CREATED, PAID, FAILED)
+* Maintain order lifecycle:
+
+  * CREATED
+  * PAID
+  * FAILED
+  * CANCELLED
 
 ### 4. Payment Processing
 
 * Create payment for an order
 * Integrate Razorpay payment gateway
-* Store payment details and status
+* Store payment details and status in database
 
 ### 5. Webhook Handling
 
@@ -80,7 +86,7 @@ The backend communicates with the payment gateway to initiate payments and recei
 3. Order is created from cart (status: CREATED)
 4. Payment is initiated for the order
 5. Razorpay processes the payment
-6. Webhook callback is received
+6. Razorpay sends webhook callback
 7. Order status is updated to PAID or FAILED
 
 ---
@@ -99,15 +105,26 @@ com.example.ecommerce
 └── EcommerceApplication.java
 ```
 
-The project follows a clean layered architecture separating controllers, services, repositories, and models.
+The project follows a layered architecture separating controllers, services, repositories, and entities.
+
+---
+
+## 🗄️ Database Design (MySQL)
+
+* Tables: USER, PRODUCT, CART_ITEM, ORDER, ORDER_ITEM, PAYMENT
+* Relationships implemented using JPA annotations
+* Foreign keys maintain data integrity
+* Order and Payment linked using one-to-one relationship
 
 ---
 
 ## 🧪 API Testing
 
-* All APIs were tested using **Postman**
-* Postman variables were used for IDs (userId, productId, orderId)
-* Complete flow tested from product creation to payment completion
+* All APIs tested using **Postman**
+* Full purchase flow tested:
+
+  * Product → Cart → Order → Payment → Webhook
+* Postman variables used for IDs (userId, productId, orderId)
 
 ---
 
@@ -115,18 +132,19 @@ The project follows a clean layered architecture separating controllers, service
 
 * Java
 * Spring Boot
-* Spring Data MongoDB
+* Spring Data JPA (Hibernate)
+* MySQL
 * Razorpay Java SDK
-* Postman
 * Maven
+* Postman
 
 ---
 
 ## 🚀 How to Run the Project
 
 1. Clone the repository
-2. Configure MongoDB connection
-3. Add Razorpay keys in `application.properties`
+2. Configure MySQL database
+3. Update `application.properties` with DB and Razorpay credentials
 4. Run `EcommerceApplication.java`
 5. Test APIs using Postman
 
@@ -135,19 +153,20 @@ The project follows a clean layered architecture separating controllers, service
 ## 📘 Learning Outcomes
 
 * REST API design using Spring Boot
-* Backend business logic implementation
-* Database relationships and data modeling
+* Relational database modeling with MySQL
+* JPA entity relationships
+* Business logic implementation
 * Payment gateway integration
 * Webhook-based asynchronous processing
-* Real-world e-commerce order flow
 
 ---
 
 ## ✅ Conclusion
 
-This project demonstrates a complete backend e-commerce flow with real payment integration and webhook handling. It reflects practical backend development concepts and aligns closely with real-world system design patterns.
+This project demonstrates a complete backend e-commerce workflow using Spring Boot and MySQL, including real payment integration and webhook-based order status updates. It reflects practical backend development concepts and real-world system design.
 
 ---
 
 **Developed by:** Saiteja
 **Purpose:** Academic / Learning Project
+  
